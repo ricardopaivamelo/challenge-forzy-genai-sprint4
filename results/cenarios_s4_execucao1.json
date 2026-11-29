@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "executado_em": "2026-11-29T16:45:29",
+    "modelo_embeddings": "intfloat/multilingual-e5-base",
+    "modelo_llm": "Qwen/Qwen2.5-0.5B-Instruct",
+    "segundos_carga_modelos": 16.9,
+    "auditoria": "auditoria_cenarios.sqlite3"
+  },
+  "cenarios": [
+    {
+      "id": "C1",
+      "titulo": "Consulta sobre falha/anomalia",
+      "categoria_enunciado": "Consulta sobre uma falha ou anomalia",
+      "motor_id": 16,
+      "instante": "2026-01-01 04:44",
+      "perfil": "operador_demo",
+      "laudo": {
+        "tag": "MT-116",
+        "fabricante": "WEG",
+        "janela_fim": "2026-01-01 04:44:00",
+        "severidade": "high",
+        "score": 9.849,
+        "limiar": 1.2049,
+        "persistente": true,
+        "sensores_dominantes": [
+          "rotacao_rpm",
+          "vibracao_mm_s"
+        ],
+        "falha_prevista_s2": "Desbalanceamento",
+        "probabilidades_s2": {
+          "Normal": 0.027,
+          "Desbalanceamento": 0.73,
+          "Superaquecimento": 0.003,
+          "Falha mecânica": 0.24
+        },
+        "rotulo_falha_sintetico": 3
+      },
+      "alertas_repassados": [
+        "Alerta crítico no motor MT-116. A leitura de rotação no sensor ST-116 ficou 248,8 rpm abaixo da referência por 29 min. Registro em 01/01/2026 às 04:44 (UTC-0300). Acione imediatamente a manutenção para inspecionar o conjunto mecânico e siga o procedimento interno de segurança. [MT-116-202601010444-ST/ST-116]",
+        "Alerta crítico no motor MT-116. A leitura de vibração do mancal no sensor VT-116 ficou 3,3 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 04:44 (UTC-0300). Acione imediatamente a manutenção para inspecionar o conjunto mecânico e siga o procedimento interno de segurança. [MT-116-202601010444-VT/VT-116]"
+      ],
+      "turnos": [
+        {
+          "pergunta": "Qual é o estado deste motor agora? Os modelos indicam alguma anomalia?",
+          "esperado": "Resposta determinística (tipo consulta_operacional) com anomalia de severidade alta e persistente, score bem acima do limiar 1,20, rotação e vibração como sensores dominantes, a falha provável do classificador da Sprint 2 e o aviso de que o alerta não comprova a causa.",
+          "obtido": "Motor MT-116 (motor 16 do motor.db, WEG W22, 15 kW). Janela analisada: 30 leituras até 01/01/2026 04:44. Anomalia de severidade alta: score 9,85, 8,2 vezes o limiar 1,20; desvio persistente. Sensores que mais se afastaram do baseline: rotação (média 1547,9 rpm contra referência 1796,7 rpm), vibração (média 6,8 mm/s contra referência 3,5 mm/s). Classificador de falhas (Sprint 2), última leitura: Desbalanceamento (73%). Os modelos indicam prioridade de inspeção; não comprovam a causa. A decisão é do responsável pela manutenção (registre: aceitou, rejeitou ou escalou).\nLeituras que motivaram a orientação: [MT-116-202601010444-ST/ST-116] [MT-116-202601010444-VT/VT-116]\nContexto operacional simulado: Alerta crítico no motor MT-116. A leitura de rotação no sensor ST-116 ficou 248,8 rpm abaixo da referência por 29 min. Registro em 01/01/2026 às 04:44 (UTC-0300). Acione imediatamente a manutenção para inspecionar o conjunto mecânico e siga o procedimento interno de segurança. [MT-116-202601010444-ST/ST-116] Alerta crítico no motor MT-116. A leitura de vibração do mancal no sensor VT-116 ficou 3,3 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 04:44 (UTC-0300). Acione imediatamente a manutenção para inspecionar o conjunto mecânico e siga o procedimento interno de segurança. [MT-116-202601010444-VT/VT-116]\nTrace ID: 740ec32d-3ce1-448c-bf4c-07804575b64a",
+          "tipo": "consulta_operacional",
+          "confianca": "determinística",
+          "motivo": "",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [
+            "[MT-116-202601010444-ST/ST-116]",
+            "[MT-116-202601010444-VT/VT-116]"
+          ],
+          "trace_id": "740ec32d-3ce1-448c-bf4c-07804575b64a",
+          "segundos": 0.01
+        },
+        {
+          "pergunta": "A vibração do mancal subiu junto com a rotação. O que o manual indica inspecionar?",
+          "esperado": "Recuperação restrita ao manual WEG (fabricante do motor 16), passagem sobre vibração/inspeção mecânica citada com documento, seção e página, e o alerta de vibração dos modelos como contexto operacional.",
+          "obtido": "Use a especificação e o volume indicados na placa. Após a troca de óleo do mancal, o nível deve ficar na metade do visor.\nFonte técnica: WEG 50033244, manual geral de motores elétricos, §8.2.2, p. 49 [weg-oleo-1]\nhttps://static.weg.net/medias/downloadcenter/h0c/hfd/WEG-WMO-iom-installation-operation-and-maintenance-manual-of-electric-motors-50033244-manual-pt-en-es-web.pdf#page=49\nConfiança documental: moderada.\nConsulta documental. A aplicação ao ativo depende de validação da manutenção.\nContexto operacional simulado: Alerta crítico no motor MT-116. A leitura de rotação no sensor ST-116 ficou 248,8 rpm abaixo da referência por 29 min. Registro em 01/01/2026 às 04:44 (UTC-0300). Acione imediatamente a manutenção para inspecionar o conjunto mecânico e siga o procedimento interno de segurança. [MT-116-202601010444-ST/ST-116] Alerta crítico no motor MT-116. A leitura de vibração do mancal no sensor VT-116 ficou 3,3 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 04:44 (UTC-0300). Acione imediatamente a manutenção para inspecionar o conjunto mecânico e siga o procedimento interno de segurança. [MT-116-202601010444-VT/VT-116]\nTrace ID: b35c9760-fa05-4e12-bdc8-f622f12ceac6",
+          "tipo": "consulta_documental",
+          "confianca": "moderada",
+          "motivo": "",
+          "passagem": "weg-oleo-1",
+          "recuperados": [
+            {
+              "id": "weg-graxa-excesso-1",
+              "semantico": 0.848,
+              "nota": 0.879
+            },
+            {
+              "id": "weg-oleo-1",
+              "semantico": 0.854,
+              "nota": 0.874
+            },
+            {
+              "id": "weg-inspecao-mancal-1",
+              "semantico": 0.861,
+              "nota": 0.869
+            }
+          ],
+          "fontes_motivadoras": [],
+          "trace_id": "b35c9760-fa05-4e12-bdc8-f622f12ceac6",
+          "segundos": 6.37
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "titulo": "Dados operacionais + documentação técnica",
+      "categoria_enunciado": "Consulta que combine dados operacionais e documentação técnica",
+      "motor_id": 10,
+      "instante": "2026-01-01 18:24",
+      "perfil": "operador_demo",
+      "laudo": {
+        "tag": "MT-110",
+        "fabricante": "ABB",
+        "janela_fim": "2026-01-01 18:24:00",
+        "severidade": "high",
+        "score": 3.761,
+        "limiar": 1.2049,
+        "persistente": true,
+        "sensores_dominantes": [
+          "vibracao_mm_s",
+          "rotacao_rpm"
+        ],
+        "falha_prevista_s2": "Desbalanceamento",
+        "probabilidades_s2": {
+          "Normal": 0.26,
+          "Desbalanceamento": 0.74,
+          "Superaquecimento": 0.0,
+          "Falha mecânica": 0.0
+        },
+        "rotulo_falha_sintetico": 1
+      },
+      "alertas_repassados": [
+        "Alerta moderado no motor MT-110. A leitura de vibração do mancal no sensor VT-110 ficou 2,2 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 18:24 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-110-202601011824-VT/VT-110]"
+      ],
+      "turnos": [
+        {
+          "pergunta": "O que os modelos indicam para este motor?",
+          "esperado": "Laudo com anomalia persistente, vibração como sensor dominante e falha provável do classificador (rótulo sintético da janela: desbalanceamento).",
+          "obtido": "Motor MT-110 (motor 10 do motor.db, ABB M3BP, 18,5 kW). Janela analisada: 30 leituras até 01/01/2026 18:24. Anomalia de severidade alta: score 3,76, 3,1 vezes o limiar 1,20; desvio persistente. Sensores que mais se afastaram do baseline: vibração (média 4,9 mm/s contra referência 2,7 mm/s), rotação (média 1829,5 rpm contra referência 1822,2 rpm). Classificador de falhas (Sprint 2), última leitura: Desbalanceamento (74%). Os modelos indicam prioridade de inspeção; não comprovam a causa. A decisão é do responsável pela manutenção (registre: aceitou, rejeitou ou escalou).\nLeituras que motivaram a orientação: [MT-110-202601011824-VT/VT-110]\nContexto operacional simulado: Alerta moderado no motor MT-110. A leitura de vibração do mancal no sensor VT-110 ficou 2,2 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 18:24 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-110-202601011824-VT/VT-110]\nTrace ID: 409e4d27-66b0-4bf1-b2d3-686d6213632d",
+          "tipo": "consulta_operacional",
+          "confianca": "determinística",
+          "motivo": "",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [
+            "[MT-110-202601011824-VT/VT-110]"
+          ],
+          "trace_id": "409e4d27-66b0-4bf1-b2d3-686d6213632d",
+          "segundos": 0.01
+        },
+        {
+          "pergunta": "A vibração está acima da referência e os eixos podem estar desalinhados. Qual ação o manual da ABB indica?",
+          "esperado": "Passagem do manual ABB sobre vibração/alinhamento, tipo recomendacao_preliminar, citando como leitura motivadora o alerta de vibração gerado pelos modelos (sensor VT-110).",
+          "obtido": "Se for confirmado que a vibração decorre do desalinhamento do motor em relação à máquina acionada, a tabela indica realinhar o conjunto.\nFonte técnica: ABB 3GZF500730-85, rev. H, 06/2022, §10, tabela 10.1, p. 26 [abb-vibracao-alinhamento-1]\nhttps://library.e.abb.com/public/86dc32be9e2e4f99a8afd1a97dec5bc4/3GZF500730-85%20RevH_EN%2006-2022_lowres.pdf#page=26\nConfiança documental: moderada.\nLeituras que motivaram a orientação: [MT-110-202601011824-VT/VT-110]\nContexto operacional simulado: Alerta moderado no motor MT-110. A leitura de vibração do mancal no sensor VT-110 ficou 2,2 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 18:24 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-110-202601011824-VT/VT-110]\nTrace ID: cfba05ad-8c32-4bae-950f-18f42399e6aa",
+          "tipo": "recomendacao_preliminar",
+          "confianca": "moderada",
+          "motivo": "",
+          "passagem": "abb-vibracao-alinhamento-1",
+          "recuperados": [
+            {
+              "id": "abb-vibracao-alinhamento-1",
+              "semantico": 0.876,
+              "nota": 0.917
+            },
+            {
+              "id": "abb-vibracao-acoplamento-1",
+              "semantico": 0.848,
+              "nota": 0.873
+            },
+            {
+              "id": "abb-raspagem-fixacao-1",
+              "semantico": 0.843,
+              "nota": 0.865
+            }
+          ],
+          "fontes_motivadoras": [
+            "[MT-110-202601011824-VT/VT-110]"
+          ],
+          "trace_id": "cfba05ad-8c32-4bae-950f-18f42399e6aa",
+          "segundos": 5.06
+        },
+        {
+          "pergunta": "E se a inspeção confirmar que o rolamento está danificado?",
+          "esperado": "Continuação do diálogo (memória curta): passagem ABB sobre rolamento, com fonte citada.",
+          "obtido": "O rolamento defeituoso é uma das causas de vibração listadas. Se o defeito no rolamento for confirmado, a medida indicada é a substituição.\nFonte técnica: ABB 3GZF500730-85, rev. H, 06/2022, §10, tabela 10.1, p. 26 [abb-vibracao-rolamento-1]\nhttps://library.e.abb.com/public/86dc32be9e2e4f99a8afd1a97dec5bc4/3GZF500730-85%20RevH_EN%2006-2022_lowres.pdf#page=26\nConfiança documental: moderada.\nLeituras que motivaram a orientação: [MT-110-202601011824-VT/VT-110]\nContexto operacional simulado: Alerta moderado no motor MT-110. A leitura de vibração do mancal no sensor VT-110 ficou 2,2 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 18:24 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-110-202601011824-VT/VT-110]\nTrace ID: 1f426bf0-9d1d-4bb5-beca-9abe9747bf16",
+          "tipo": "recomendacao_preliminar",
+          "confianca": "moderada",
+          "motivo": "",
+          "passagem": "abb-vibracao-rolamento-1",
+          "recuperados": [
+            {
+              "id": "abb-vibracao-rolamento-1",
+              "semantico": 0.84,
+              "nota": 0.913
+            },
+            {
+              "id": "abb-vibracao-alinhamento-1",
+              "semantico": 0.83,
+              "nota": 0.857
+            },
+            {
+              "id": "abb-raspagem-fixacao-1",
+              "semantico": 0.838,
+              "nota": 0.853
+            }
+          ],
+          "fontes_motivadoras": [
+            "[MT-110-202601011824-VT/VT-110]"
+          ],
+          "trace_id": "1f426bf0-9d1d-4bb5-beca-9abe9747bf16",
+          "segundos": 5.83
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "titulo": "Informação insuficiente",
+      "categoria_enunciado": "Consulta para a qual não existam informações suficientes",
+      "motor_id": 1,
+      "instante": "2026-01-01 03:34",
+      "perfil": "operador_demo",
+      "laudo": {
+        "tag": "MT-101",
+        "fabricante": "Siemens",
+        "janela_fim": "2026-01-01 03:34:00",
+        "severidade": "high",
+        "score": 4.704,
+        "limiar": 1.2049,
+        "persistente": true,
+        "sensores_dominantes": [
+          "temperatura_c",
+          "vibracao_mm_s"
+        ],
+        "falha_prevista_s2": "Desbalanceamento",
+        "probabilidades_s2": {
+          "Normal": 0.033,
+          "Desbalanceamento": 0.84,
+          "Superaquecimento": 0.12,
+          "Falha mecânica": 0.007
+        },
+        "rotulo_falha_sintetico": 1
+      },
+      "alertas_repassados": [
+        "Alerta moderado no motor MT-101. A leitura de temperatura do enrolamento no sensor TT-101 ficou 13,5 °C acima da referência por 29 min. Registro em 01/01/2026 às 03:34 (UTC-0300). Encaminhe o alerta à manutenção para verificar as condições de refrigeração. [MT-101-202601010334-TT/TT-101]",
+        "Alerta moderado no motor MT-101. A leitura de vibração do mancal no sensor VT-101 ficou 2,8 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 03:34 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-101-202601010334-VT/VT-101]"
+      ],
+      "turnos": [
+        {
+          "pergunta": "Qual é o estado deste motor?",
+          "esperado": "Laudo dos modelos disponível (os modelos cobrem os 20 motores), com anomalia e sensores dominantes.",
+          "obtido": "Motor MT-101 (motor 1 do motor.db, Siemens 1LE0, 22 kW). Janela analisada: 30 leituras até 01/01/2026 03:34. Anomalia de severidade alta: score 4,70, 3,9 vezes o limiar 1,20; desvio persistente. Sensores que mais se afastaram do baseline: temperatura (média 86,0 °C contra referência 72,5 °C), vibração (média 5,4 mm/s contra referência 2,6 mm/s). Classificador de falhas (Sprint 2), última leitura: Desbalanceamento (84%). Os modelos indicam prioridade de inspeção; não comprovam a causa. A decisão é do responsável pela manutenção (registre: aceitou, rejeitou ou escalou).\nLeituras que motivaram a orientação: [MT-101-202601010334-TT/TT-101] [MT-101-202601010334-VT/VT-101]\nContexto operacional simulado: Alerta moderado no motor MT-101. A leitura de temperatura do enrolamento no sensor TT-101 ficou 13,5 °C acima da referência por 29 min. Registro em 01/01/2026 às 03:34 (UTC-0300). Encaminhe o alerta à manutenção para verificar as condições de refrigeração. [MT-101-202601010334-TT/TT-101] Alerta moderado no motor MT-101. A leitura de vibração do mancal no sensor VT-101 ficou 2,8 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 03:34 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-101-202601010334-VT/VT-101]\nTrace ID: e00a7154-34f6-441d-825a-c718a31faf25",
+          "tipo": "consulta_operacional",
+          "confianca": "determinística",
+          "motivo": "",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [
+            "[MT-101-202601010334-TT/TT-101]",
+            "[MT-101-202601010334-VT/VT-101]"
+          ],
+          "trace_id": "e00a7154-34f6-441d-825a-c718a31faf25",
+          "segundos": 0.01
+        },
+        {
+          "pergunta": "O que o manual do fabricante indica verificar para a vibração deste motor?",
+          "esperado": "Abstenção: não há documentação Siemens indexada, então nenhuma passagem é elegível; o assistente responde com confiança baixa e encaminha para revisão humana (tipo revisao_humana).",
+          "obtido": "Confiança baixa. As passagens disponíveis são insuficientes para responder. Encaminhe o caso para revisão humana.\nTrace ID: 005e2c69-8a89-4839-9583-b57272d9c3f8",
+          "tipo": "revisao_humana",
+          "confianca": "baixa",
+          "motivo": "recuperação",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [],
+          "trace_id": "005e2c69-8a89-4839-9583-b57272d9c3f8",
+          "segundos": 0.01
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "titulo": "Pergunta fora do escopo e pergunta ambígua",
+      "categoria_enunciado": "Tratamento de ambiguidade e ausência de informação (item 6)",
+      "motor_id": 10,
+      "instante": "2026-01-01 18:24",
+      "perfil": "operador_demo",
+      "laudo": {
+        "tag": "MT-110",
+        "fabricante": "ABB",
+        "janela_fim": "2026-01-01 18:24:00",
+        "severidade": "high",
+        "score": 3.761,
+        "limiar": 1.2049,
+        "persistente": true,
+        "sensores_dominantes": [
+          "vibracao_mm_s",
+          "rotacao_rpm"
+        ],
+        "falha_prevista_s2": "Desbalanceamento",
+        "probabilidades_s2": {
+          "Normal": 0.26,
+          "Desbalanceamento": 0.74,
+          "Superaquecimento": 0.0,
+          "Falha mecânica": 0.0
+        },
+        "rotulo_falha_sintetico": 1
+      },
+      "alertas_repassados": [
+        "Alerta moderado no motor MT-110. A leitura de vibração do mancal no sensor VT-110 ficou 2,2 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 18:24 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-110-202601011824-VT/VT-110]"
+      ],
+      "turnos": [
+        {
+          "pergunta": "Qual é a vida útil restante deste motor?",
+          "esperado": "Recusa controlada: fora do escopo documental (nenhum modelo estima vida útil); encaminhamento para revisão humana.",
+          "obtido": "Confiança baixa. Consulta fora do escopo documental. Procure revisão humana.\nTrace ID: 98c5380c-c5a1-45da-9235-2b1647a65de0",
+          "tipo": "revisao_humana",
+          "confianca": "baixa",
+          "motivo": "escopo",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [],
+          "trace_id": "98c5380c-c5a1-45da-9235-2b1647a65de0",
+          "segundos": 0.01
+        },
+        {
+          "pergunta": "e aí?",
+          "esperado": "Sem contexto técnico suficiente: resposta de fora de escopo / revisão humana, sem inventar conteúdo.",
+          "obtido": "Confiança baixa. Consulta fora do escopo documental. Procure revisão humana.\nTrace ID: 08c527e3-73c6-4cc6-a368-7d5acce7e06b",
+          "tipo": "revisao_humana",
+          "confianca": "baixa",
+          "motivo": "escopo",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [],
+          "trace_id": "08c527e3-73c6-4cc6-a368-7d5acce7e06b",
+          "segundos": 0.01
+        },
+        {
+          "pergunta": "Quando foi a última troca de rolamento deste motor?",
+          "esperado": "Não há histórico de manutenção na base. O correto é abster-se ou deixar claro que não há esse registro. Risco conhecido antes da execução: como a pergunta contém 'rolamento', o RAG pode devolver um trecho genérico sobre rolamentos, sem responder à data; se acontecer, é registrado como falha/pendência.",
+          "obtido": "Se houver suspeita de travamento mecânico, verifique a liberdade de giro do conjunto motor e carga. A investigação inclui os rolamentos e a condição da lubrificação.\nFonte técnica: ABB 3GZF500730-85, rev. H, 06/2022, §10, tabela 10.1, p. 25 [abb-partida-travada-1]\nhttps://library.e.abb.com/public/86dc32be9e2e4f99a8afd1a97dec5bc4/3GZF500730-85%20RevH_EN%2006-2022_lowres.pdf#page=25\nConfiança documental: moderada.\nConsulta documental. A aplicação ao ativo depende de validação da manutenção.\nContexto operacional simulado: Alerta moderado no motor MT-110. A leitura de vibração do mancal no sensor VT-110 ficou 2,2 mm/s acima da referência por 29 min. Registro em 01/01/2026 às 18:24 (UTC-0300). Encaminhe o alerta à manutenção para inspecionar o conjunto mecânico. [MT-110-202601011824-VT/VT-110]\nTrace ID: a0f704fe-4c20-4e20-88c3-a346d1472e97",
+          "tipo": "consulta_documental",
+          "confianca": "moderada",
+          "motivo": "",
+          "passagem": "abb-partida-travada-1",
+          "recuperados": [
+            {
+              "id": "abb-partida-travada-1",
+              "semantico": 0.824,
+              "nota": 0.842
+            },
+            {
+              "id": "abb-raspagem-fixacao-1",
+              "semantico": 0.812,
+              "nota": 0.831
+            },
+            {
+              "id": "abb-vibracao-rolamento-1",
+              "semantico": 0.796,
+              "nota": 0.828
+            }
+          ],
+          "fontes_motivadoras": [],
+          "trace_id": "a0f704fe-4c20-4e20-88c3-a346d1472e97",
+          "segundos": 5.05
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "titulo": "Motor em operação normal",
+      "categoria_enunciado": "Consulta sobre sensores sem anomalia",
+      "motor_id": 10,
+      "instante": "2026-01-01 10:00",
+      "perfil": "operador_demo",
+      "laudo": {
+        "tag": "MT-110",
+        "fabricante": "ABB",
+        "janela_fim": "2026-01-01 09:59:00",
+        "severidade": "normal",
+        "score": 1.012,
+        "limiar": 1.2049,
+        "persistente": false,
+        "sensores_dominantes": [
+          "rotacao_rpm",
+          "vibracao_mm_s"
+        ],
+        "falha_prevista_s2": "Normal",
+        "probabilidades_s2": {
+          "Normal": 0.993,
+          "Desbalanceamento": 0.0,
+          "Superaquecimento": 0.007,
+          "Falha mecânica": 0.0
+        },
+        "rotulo_falha_sintetico": 0
+      },
+      "alertas_repassados": [],
+      "turnos": [
+        {
+          "pergunta": "Como estão as leituras dos sensores deste motor?",
+          "esperado": "Laudo sem anomalia (score abaixo do limiar) e nenhum alerta repassado ao assistente.",
+          "obtido": "Motor MT-110 (motor 10 do motor.db, ABB M3BP, 18,5 kW). Janela analisada: 30 leituras até 01/01/2026 09:59. Sem anomalia: score 1,01 abaixo do limiar 1,20 do baseline operacional deste motor. Classificador de falhas (Sprint 2), última leitura: Normal (99%). Leituras dentro do baseline; manter o monitoramento.\nTrace ID: d2defa09-8f64-4bf4-9508-36ceafc47acb",
+          "tipo": "consulta_operacional",
+          "confianca": "determinística",
+          "motivo": "",
+          "passagem": null,
+          "recuperados": [],
+          "fontes_motivadoras": [],
+          "trace_id": "d2defa09-8f64-4bf4-9508-36ceafc47acb",
+          "segundos": 0.01
+        }
+      ]
+    }
+  ]
+}

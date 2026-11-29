@@ -1,0 +1,81 @@
+2º SEMESTRE — CHALLENGE FORZY: SPRINT 4
+4º ENTREGÁVEL — Generative IA & Advanced Nets
+Documentação Final da Solução
+(Fonte: portal FIAP ON → Challenge Sprints → Sprint 4, lido em 2026-11-28. Prof. Mateus Azevedo Dalbone de Carvalho.
+Período de entrega: 03/11/2026 – 30/11/2026. Upload: .zip/.rar/.7zip, máx. 50 MB, com RMs dos integrantes.)
+
+Nesta sprint, a equipe deverá entregar a documentação final da solução de inteligência artificial desenvolvida para a Forzy, consolidando o problema, os dados utilizados, os modelos implementados e a arquitetura do assistente conversacional.
+
+O foco será explicar como a solução combina dados dos sensores, histórico operacional e documentação técnica dos ativos para apoiar a detecção de anomalias, o diagnóstico e a recomendação de ações de troubleshooting, ou seja, investigação e resolução de problemas nos equipamentos.
+
+A documentação deverá representar o estado real do projeto, distinguindo funcionalidades implementadas, resultados validados e melhorias futuras.
+
+Problema
+
+Uma solução de inteligência artificial precisa ser compreendida, avaliada e mantida por outras pessoas. Para isso, sua documentação deve explicar como os componentes funcionam, quais dados utilizam, como os resultados foram avaliados e quais limitações precisam ser consideradas.
+
+O desafio desta sprint é consolidar as entregas anteriores em uma documentação técnica e funcional que permita compreender a solução, reproduzir sua execução e avaliar sua aplicação no contexto da Forzy.
+
+Objetivos
+
+- Consolidar a documentação das etapas desenvolvidas ao longo do projeto.
+- Descrever a arquitetura e a integração entre dados, modelos e assistente conversacional.
+- Apresentar os resultados dos testes e as evidências de funcionamento da solução.
+- Documentar os procedimentos de instalação, configuração, execução e utilização.
+- Registrar limitações, decisões técnicas e recomendações para continuidade do projeto.
+
+Entregáveis
+
+1. Visão geral da solução
+Apresentação do problema, do público-alvo e dos benefícios esperados para a Forzy.
+A equipe deverá descrever o escopo do projeto, as funcionalidades entregues e os principais casos de uso relacionados ao monitoramento dos ativos e ao apoio à manutenção.
+
+2. Documentação dos dados
+Descrição das fontes utilizadas, incluindo dados de sensores, histórico operacional, registros de falhas e documentação técnica.
+Deverão ser apresentados formato, período disponível, principais variáveis, unidades de medida e identificação dos ativos, além dos tratamentos realizados e das limitações dos dados. Informações simuladas deverão estar claramente identificadas.
+
+3. Arquitetura da solução
+Diagrama acompanhado de uma explicação dos componentes e do fluxo de informações, desde a entrada dos dados até a resposta apresentada ao usuário.
+A documentação deverá indicar as tecnologias utilizadas, a responsabilidade de cada componente e como ocorre a integração entre os modelos das sprints anteriores e o assistente conversacional.
+
+4. Documentação dos modelos de inteligência artificial
+Descrição dos modelos de classificação de falhas, baseline operacional e detecção de anomalias desenvolvidos ao longo do projeto.
+A equipe deverá apresentar as variáveis utilizadas, a preparação dos dados, a estratégia de treinamento e avaliação, as métricas obtidas e as justificativas para as escolhas realizadas.
+
+5. Documentação da arquitetura RAG
+Descrição da arquitetura de RAG (Retrieval-Augmented Generation - Geração Aumentada por Recuperação) adotada.
+A equipe deverá explicar como os documentos são preparados e indexados, como o contexto é recuperado e como os dados operacionais e os resultados dos modelos são disponibilizados ao assistente.
+Também deverão ser documentados os modelos utilizados, os filtros por ativo e período, as instruções de geração das respostas e a forma de apresentação das fontes consultadas.
+
+6. Documentação funcional do assistente
+Descrição das funcionalidades disponíveis e das etapas de utilização da interface.
+Deverão ser incluídos exemplos de perguntas e respostas que demonstrem consultas sobre sensores, falhas, anomalias, histórico de manutenção e procedimentos técnicos, conforme o escopo implementado.
+A documentação deverá explicar como o assistente trata perguntas ambíguas, ausência de informações e situações que exigem avaliação de um profissional responsável.
+
+7. Testes e resultados
+Apresentação dos testes realizados e de seus resultados, com evidências como capturas de tela, tabelas, gráficos e registros de execução.
+A equipe deverá documentar pelo menos três cenários completos, incluindo:
+- Consulta sobre uma falha ou anomalia.
+- Consulta que combine dados operacionais e documentação técnica.
+- Consulta para a qual não existam informações suficientes.
+Cada cenário deverá apresentar a entrada, o resultado esperado, o resultado obtido e a análise da equipe. Funcionalidades não implementadas deverão ser registradas como pendências.
+
+8. Manual de instalação e execução
+Instruções para que outra pessoa consiga configurar e executar a solução.
+O manual deverá incluir pré-requisitos, dependências, configuração das variáveis de ambiente, preparação dos dados e comandos de inicialização. Caso sejam utilizados serviços externos, deverão ser explicadas as configurações necessárias, sem expor credenciais.
+
+9. Limitações e continuidade
+Análise das limitações relacionadas aos dados, aos modelos, à recuperação de contexto e às respostas do assistente.
+A equipe deverá registrar os problemas conhecidos, as condições de uso da solução e as melhorias propostas, indicando quais ações são prioritárias para uma futura evolução.
+
+10. Organização da entrega final
+Entrega de um documento final em PDF, acompanhado do código-fonte ou do link para o repositório do projeto.
+O repositório deverá conter um README com a visão geral da solução, a estrutura dos arquivos e as instruções de execução. Os links e materiais citados na documentação deverão estar acessíveis para avaliação.
+
+Critérios de avaliação
+
+A entrega será avaliada pela clareza, organização, completude e fidelidade da documentação à solução desenvolvida.
+
+Também serão considerados a explicação das decisões técnicas, a qualidade dos diagramas e das evidências, a apresentação dos resultados, a identificação das limitações e a possibilidade de reprodução da solução a partir das instruções fornecidas.
+
+A documentação deverá permitir que outra pessoa compreenda o que foi construído, como funciona, como utilizar, quais resultados foram obtidos e o que ainda precisa evoluir.

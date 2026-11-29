@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-size: 12.5px; font-weight: bold; fill: #0f172a; }
+      .b { font-size: 10.5px; fill: #1e293b; }
+      .c { font-size: 12px; font-weight: bold; fill: #475569; }
+      .a { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#s); }
+      .x { font-size: 10.5px; fill: #b91c1c; font-weight: bold; }
+    </style>
+  </defs>
+  <text class="c" x="12" y="24">INDEXAÇÃO (uma vez, ao iniciar)</text>
+  <rect x="12" y="36" width="210" height="88" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t" x="22" y="56">Manuais em Markdown</text>
+  <text class="b" x="22" y="74">cabeçalho por seção:</text>
+  <text class="b" x="22" y="90">código | categoria | seção |</text>
+  <text class="b" x="22" y="106">página | título + fontes.json</text>
+  <rect x="252" y="36" width="210" height="88" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t" x="262" y="56">Chunking por seção</text>
+  <text class="b" x="262" y="74">até 110 palavras; parágrafos</text>
+  <text class="b" x="262" y="90">inteiros; nunca cruza cabeçalho</text>
+  <text class="b" x="262" y="106">metadados: fabricante, versão…</text>
+  <rect x="492" y="36" width="230" height="88" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t" x="502" y="56">Duas representações</text>
+  <text class="b" x="502" y="74">multilingual-e5-base ("passage:"),</text>
+  <text class="b" x="502" y="90">vetores normalizados</text>
+  <text class="b" x="502" y="106">+ TF-IDF de 1 e 2 palavras</text>
+  <rect x="752" y="36" width="236" height="88" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t" x="762" y="56">Índice em memória</text>
+  <text class="b" x="762" y="74">busca exata por produto interno</text>
+  <text class="b" x="762" y="90">versão da base = SHA-256 dos</text>
+  <text class="b" x="762" y="106">chunks (gravada na auditoria)</text>
+  <path class="a" d="M222,80 H250"/><path class="a" d="M462,80 H490"/><path class="a" d="M722,80 H750"/>
+
+  <text class="c" x="12" y="160">CONSULTA (a cada pergunta documental)</text>
+  <rect x="12" y="172" width="180" height="112" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="22" y="192">Entrada</text>
+  <text class="b" x="22" y="210">pergunta ("query:")</text>
+  <text class="b" x="22" y="226">+ estado do ativo:</text>
+  <text class="b" x="22" y="242">alertas dos modelos</text>
+  <text class="b" x="22" y="258">das últimas 24 h</text>
+  <text class="b" x="22" y="274">+ 3 turnos anteriores</text>
+  <rect x="212" y="172" width="180" height="112" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="222" y="192">Guardas</text>
+  <text class="b" x="222" y="210">fora do escopo, injeção</text>
+  <text class="b" x="222" y="226">de instrução, outro ativo,</text>
+  <text class="b" x="222" y="242">pergunta vazia ou longa</text>
+  <text class="x" x="222" y="268">→ revisão humana</text>
+  <rect x="412" y="172" width="190" height="112" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="422" y="192">Filtro + ranking</text>
+  <text class="b" x="422" y="210">fabricante · família · ativo ·</text>
+  <text class="b" x="422" y="226">documentos do perfil</text>
+  <text class="b" x="422" y="244">nota = cosseno + 0,18·TF-IDF</text>
+  <text class="b" x="422" y="260">+ 0,012 (categoria do alerta)</text>
+  <text class="b" x="422" y="276">→ top-3</text>
+  <rect x="622" y="172" width="170" height="112" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="632" y="192">Seleção (Qwen)</text>
+  <text class="b" x="632" y="210">Qwen2.5-0.5B-Instruct</text>
+  <text class="b" x="632" y="226">escolhe A, B, C ou X</text>
+  <text class="b" x="632" y="242">(1 token, sem gerar texto)</text>
+  <text class="x" x="632" y="262">cosseno &lt; 0,76 ou</text>
+  <text class="x" x="632" y="277">X ≥ 0,65 → abstenção</text>
+  <rect x="812" y="172" width="176" height="112" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="822" y="192">Resposta</text>
+  <text class="b" x="822" y="210">passagem reproduzida</text>
+  <text class="b" x="822" y="226">literalmente + citação</text>
+  <text class="b" x="822" y="242">(doc., seção, página, link)</text>
+  <text class="b" x="822" y="258">+ confiança + leituras</text>
+  <text class="b" x="822" y="274">motivadoras + trace ID</text>
+  <path class="a" d="M192,228 H210"/><path class="a" d="M392,228 H410"/><path class="a" d="M602,228 H620"/><path class="a" d="M792,228 H810"/>
+  <path class="a" d="M870,124 V140 H507 V170"/>
+  <text class="b" x="600" y="152" fill="#475569">índice consultado</text>
+
+  <text class="b" x="12" y="316">Desenho do pacote motor_pln (NLP, Sprint 4). O LLM não redige a resposta: ele só escolhe qual passagem recuperada responde à</text>
+  <text class="b" x="12" y="332">pergunta. Por isso a resposta é sempre um trecho real do manual, com fonte, e a fidelidade ao documento é garantida por construção.</text>
+  <text class="b" x="12" y="348">Na Sprint 4 da GenAI, o "estado do ativo" deixou de vir de um CSV fictício e passou a vir dos modelos (ponte, seção 3).</text>
+</svg>

@@ -1,0 +1,99 @@
+{
+  "_nota": "Resultados esperados escritos ANTES da execução (29/11/2026). O obtido é gravado por scripts/rodar_cenarios.py em results/cenarios_s4.json.",
+  "cenarios": [
+    {
+      "id": "C1",
+      "titulo": "Consulta sobre falha/anomalia",
+      "categoria_enunciado": "Consulta sobre uma falha ou anomalia",
+      "motor_id": 16,
+      "instante": "2026-01-01 04:44",
+      "perfil": "operador_demo",
+      "turnos": [
+        {
+          "pergunta": "Qual é o estado deste motor agora? Os modelos indicam alguma anomalia?",
+          "esperado": "Resposta determinística (tipo consulta_operacional) com anomalia de severidade alta e persistente, score bem acima do limiar 1,20, rotação e vibração como sensores dominantes, a falha provável do classificador da Sprint 2 e o aviso de que o alerta não comprova a causa."
+        },
+        {
+          "pergunta": "A vibração do mancal subiu junto com a rotação. O que o manual indica inspecionar?",
+          "esperado": "Recuperação restrita ao manual WEG (fabricante do motor 16), passagem sobre vibração/inspeção mecânica citada com documento, seção e página, e o alerta de vibração dos modelos como contexto operacional."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "titulo": "Dados operacionais + documentação técnica",
+      "categoria_enunciado": "Consulta que combine dados operacionais e documentação técnica",
+      "motor_id": 10,
+      "instante": "2026-01-01 18:24",
+      "perfil": "operador_demo",
+      "turnos": [
+        {
+          "pergunta": "O que os modelos indicam para este motor?",
+          "esperado": "Laudo com anomalia persistente, vibração como sensor dominante e falha provável do classificador (rótulo sintético da janela: desbalanceamento)."
+        },
+        {
+          "pergunta": "A vibração está acima da referência e os eixos podem estar desalinhados. Qual ação o manual da ABB indica?",
+          "esperado": "Passagem do manual ABB sobre vibração/alinhamento, tipo recomendacao_preliminar, citando como leitura motivadora o alerta de vibração gerado pelos modelos (sensor VT-110)."
+        },
+        {
+          "pergunta": "E se a inspeção confirmar que o rolamento está danificado?",
+          "esperado": "Continuação do diálogo (memória curta): passagem ABB sobre rolamento, com fonte citada."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "titulo": "Informação insuficiente",
+      "categoria_enunciado": "Consulta para a qual não existam informações suficientes",
+      "motor_id": 1,
+      "instante": "2026-01-01 03:34",
+      "perfil": "operador_demo",
+      "turnos": [
+        {
+          "pergunta": "Qual é o estado deste motor?",
+          "esperado": "Laudo dos modelos disponível (os modelos cobrem os 20 motores), com anomalia e sensores dominantes."
+        },
+        {
+          "pergunta": "O que o manual do fabricante indica verificar para a vibração deste motor?",
+          "esperado": "Abstenção: não há documentação Siemens indexada, então nenhuma passagem é elegível; o assistente responde com confiança baixa e encaminha para revisão humana (tipo revisao_humana)."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "titulo": "Pergunta fora do escopo e pergunta ambígua",
+      "categoria_enunciado": "Tratamento de ambiguidade e ausência de informação (item 6)",
+      "motor_id": 10,
+      "instante": "2026-01-01 18:24",
+      "perfil": "operador_demo",
+      "turnos": [
+        {
+          "pergunta": "Qual é a vida útil restante deste motor?",
+          "esperado": "Recusa controlada: fora do escopo documental (nenhum modelo estima vida útil); encaminhamento para revisão humana."
+        },
+        {
+          "pergunta": "e aí?",
+          "esperado": "Sem contexto técnico suficiente: resposta de fora de escopo / revisão humana, sem inventar conteúdo."
+        },
+        {
+          "pergunta": "Quando foi a última troca de rolamento deste motor?",
+          "esperado": "Não há histórico de manutenção na base. O correto é abster-se ou deixar claro que não há esse registro. Risco conhecido antes da execução: como a pergunta contém 'rolamento', o RAG pode devolver um trecho genérico sobre rolamentos, sem responder à data; se acontecer, é registrado como falha/pendência."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "titulo": "Motor em operação normal",
+      "categoria_enunciado": "Consulta sobre sensores sem anomalia",
+      "motor_id": 10,
+      "instante": "2026-01-01 10:00",
+      "perfil": "operador_demo",
+      "turnos": [
+        {
+          "pergunta": "Como estão as leituras dos sensores deste motor?",
+          "esperado": "Laudo sem anomalia (score abaixo do limiar) e nenhum alerta repassado ao assistente."
+        }
+      ]
+    }
+  ]
+}

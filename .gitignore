@@ -1,0 +1,17 @@
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Segredos — NUNCA commitar
+.env
+
+# Saídas grandes/regeneráveis (o modelo é entregável, então NÃO ignorado)
+# models/modelo_falhas.joblib  -> versionado (é entregável)
+
+# Sessões interativas do assistente (auditoria local)
+tmp/

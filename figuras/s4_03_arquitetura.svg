@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-size: 13px; font-weight: bold; fill: #0f172a; }
+      .b { font-size: 11px; fill: #1e293b; }
+      .c { font-size: 12px; font-weight: bold; fill: #475569; letter-spacing: .5px; }
+      .tag { font-size: 9.5px; font-weight: bold; }
+      .seta { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#seta); }
+    </style>
+  </defs>
+
+  <!-- títulos de coluna -->
+  <text class="c" x="20" y="38">FONTES DE DADOS</text>
+  <text class="c" x="250" y="38">MODELOS (GENAI · S2/S3)</text>
+  <text class="c" x="500" y="38">PONTE (NOVO NA S4)</text>
+  <text class="c" x="720" y="38">ASSISTENTE (NLP + PONTE)</text>
+
+  <!-- fontes -->
+  <rect x="20" y="55" width="210" height="115" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t" x="32" y="76">motor.db (SQLite)</text>
+  <text class="b" x="32" y="96">20 motores · 30.000 leituras (1/min)</text>
+  <text class="b" x="32" y="113">rotação, vibração, temperatura,</text>
+  <text class="b" x="32" y="128">corrente · rótulo de falha 0–3</text>
+  <rect x="32" y="140" width="72" height="18" rx="4" fill="#fde68a"/><text class="tag" x="40" y="153" fill="#92400e">SIMULADO</text>
+
+  <rect x="20" y="190" width="210" height="110" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t" x="32" y="211">Documentação técnica</text>
+  <text class="b" x="32" y="231">manual ABB 3GZF500730-85</text>
+  <text class="b" x="32" y="247">manual WEG 50033244</text>
+  <text class="b" x="32" y="263">datasheet ABB (MT-042)</text>
+  <text class="b" x="32" y="279">ficha MP-MT063-01</text>
+  <rect x="146" y="268" width="72" height="18" rx="4" fill="#fde68a"/><text class="tag" x="154" y="281" fill="#92400e">SIMULADA</text>
+
+  <rect x="20" y="320" width="210" height="75" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text class="t" x="32" y="341">Dados sintéticos (S1)</text>
+  <text class="b" x="32" y="360">236 registros gerados por LLM</text>
+  <text class="b" x="32" y="376">(ordens de serviço, relatórios)</text>
+  <text class="b" x="32" y="390" font-style="italic">fora do fluxo do assistente</text>
+
+  <!-- modelos -->
+  <rect x="250" y="55" width="220" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text class="t" x="262" y="76">Baseline estatístico (S3)</text>
+  <text class="b" x="262" y="96">mediana/IQR das 30 primeiras</text>
+  <text class="b" x="262" y="112">leituras · janela 30 min · p99</text>
+  <text class="b" x="262" y="132">→ score, limiar, persistência (3),</text>
+  <text class="b" x="262" y="147">   desvio por sensor</text>
+
+  <rect x="250" y="170" width="220" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text class="t" x="262" y="191">Random Forest (S2)</text>
+  <text class="b" x="262" y="211">leitura instantânea, 4 sensores</text>
+  <text class="b" x="262" y="228">→ falha provável + probabilidades</text>
+
+  <rect x="250" y="255" width="220" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text class="t" x="262" y="276">Isolation Forest · Autoencoder</text>
+  <text class="b" x="262" y="296">avaliados na S3; não usados</text>
+  <text class="b" x="262" y="312">no assistente (sem ganho, seção 4)</text>
+
+  <!-- ponte -->
+  <rect x="495" y="55" width="200" height="185" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text class="t" x="507" y="76">src/ponte.py</text>
+  <text class="b" x="507" y="98">1. laudo do motor no instante</text>
+  <text class="b" x="507" y="114">   (build_agent_payload da S3</text>
+  <text class="b" x="507" y="130">   + diagnóstico do RF)</text>
+  <text class="b" x="507" y="152">2. alertas no formato Alerta</text>
+  <text class="b" x="507" y="168">   (sensor, medida, referência)</text>
+  <text class="b" x="507" y="190">3. cadastro MT-1NN e política</text>
+  <text class="b" x="507" y="206">   de acesso estendida</text>
+  <text class="b" x="507" y="228">4. AssistenteForzy (subclasse)</text>
+
+  <!-- assistente -->
+  <rect x="720" y="55" width="260" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="732" y="76">Governança</text>
+  <text class="b" x="732" y="94">perfil → ativos, documentos, telemetria</text>
+  <text class="b" x="732" y="109">auditoria SQLite com trace ID</text>
+
+  <rect x="720" y="130" width="260" height="62" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="732" y="151">Roteador da pergunta</text>
+  <text class="b" x="732" y="169">estado/anomalia → laudo determinístico</text>
+  <text class="b" x="732" y="184">procedimento/manual → RAG</text>
+
+  <rect x="720" y="205" width="260" height="100" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="732" y="226">RAG (seção 5)</text>
+  <text class="b" x="732" y="245">e5-base + TF-IDF sobre os manuais</text>
+  <text class="b" x="732" y="261">filtro: fabricante, família, ativo, perfil</text>
+  <text class="b" x="732" y="277">top-3 → Qwen2.5-0.5B escolhe A/B/C/X</text>
+  <text class="b" x="732" y="293">contexto: alertas dos modelos (24 h)</text>
+
+  <rect x="720" y="395" width="260" height="78" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="t" x="732" y="416">Resposta</text>
+  <text class="b" x="732" y="434">laudo ou passagem literal + fonte</text>
+  <text class="b" x="732" y="450">(documento, seção, página) + confiança</text>
+  <text class="b" x="732" y="466">sem evidência → revisão humana</text>
+
+  <rect x="720" y="510" width="260" height="62" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text class="t" x="732" y="531">Operador / técnico</text>
+  <text class="b" x="732" y="549">terminal: python -m src.chat_forzy</text>
+  <text class="b" x="732" y="564">decisão: aceitou · rejeitou · escalou</text>
+
+  <!-- setas -->
+  <path class="seta" d="M230,105 H248"/>
+  <path class="seta" d="M230,140 H240 V205 H248"/>
+  <path class="seta" d="M470,105 H493"/>
+  <path class="seta" d="M470,205 H493"/>
+  <path class="seta" d="M695,86 H718"/>
+  <path class="seta" d="M695,161 H718"/>
+  <path class="seta" d="M850,192 V203"/>
+  <path class="seta" d="M230,245 H240 V365 H760 V307"/>
+  <text class="b" x="480" y="358" fill="#475569">manuais indexados (chunks por seção)</text>
+  <path class="seta" d="M850,305 V393"/>
+  <path class="seta" d="M850,473 V508"/>
+  <path class="seta" d="M980,541 H992 V161 H982"/>
+  <text class="b" x="994" y="350" transform="rotate(90 994 350)" fill="#475569">pergunta</text>
+
+  <!-- legenda -->
+  <rect x="20" y="520" width="12" height="12" rx="2" fill="#fde68a"/><text class="b" x="38" y="530">dado simulado/sintético</text>
+  <rect x="20" y="542" width="12" height="12" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/><text class="b" x="38" y="552">fora do fluxo do assistente</text>
+  <rect x="20" y="564" width="12" height="12" rx="2" fill="#fff7ed" stroke="#ea580c"/><text class="b" x="38" y="574">implementado na Sprint 4</text>
+</svg>

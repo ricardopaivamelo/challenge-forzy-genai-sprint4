@@ -1,0 +1,28 @@
+# Challenge Forzy — GenAI Sprint 4 (solução integrada)
+# Dica: instale antes o torch só de CPU, que é bem menor:
+#   pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.5,<3"
+
+# Dados, modelos S2/S3 e figuras
+pandas>=2.2
+numpy>=1.26
+scikit-learn==1.9.0      # mesma versão usada para salvar os .joblib
+scipy>=1.13
+matplotlib>=3.9
+seaborn>=0.13
+joblib>=1.4
+
+# Assistente RAG (pacote motor_pln, NLP Sprint 4)
+torch>=2.5,<3
+transformers>=4.51,<6
+sentence-transformers>=5,<6
+
+# Testes e notebooks
+pytest>=8.0
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
+
+# Agente legado da Sprint 2 (opcional; exige chave de API em .env)
+openai>=1.40
+anthropic>=0.40
+python-dotenv>=1.0
