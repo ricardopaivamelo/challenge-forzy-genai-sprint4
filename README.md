@@ -81,7 +81,7 @@ Motores: `motor_id` 1 a 20 (no assistente, MT-101 a MT-120). Há manual para ABB
 ## Créditos e histórico
 
 - Sprint 1 (prompts e dados sintéticos): `github.com/ricardopaivamelo/sprint1-genai-motores`
-- Sprint 2: `github.com/ricardopaivamelo/challenge-forzy-genai-sprint2` · Sprint 3: `github.com/ricardopaivamelo/challenge-forzy-genai-sprint3`
+- Sprint 2: o código está incorporado neste repositório (`src/agente.py`, `models/modelo_falhas.joblib`, demo em `docs/`) · Sprint 3: `github.com/ricardopaivamelo/challenge-forzy-genai-sprint3`
 - `motor_pln/` vem da entrega de NLP (Sprints 3 e 4) do mesmo grupo, de Nícolas Lemos Ribeiro. A única alteração foi o
   nome da pasta de dados (`dados/` → `dados_nlp/`, em `motor_pln/operacional.py`).
 
